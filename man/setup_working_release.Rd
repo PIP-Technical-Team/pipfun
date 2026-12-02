@@ -49,7 +49,10 @@ metadata. Defaults to \code{"pip_info"}.}
 \item{creds}{optional GitHub credentials object passed to GitHub helpers.}
 
 \item{main_dir}{character: top-level directory where all PIP data
-repositories live. Defaults to \code{getOption("pipfun.main_dir")}.}
+repositories live. Defaults to \code{getOption("pipfun.main_dir")}.
+A missing or root-less default is resolved from \code{PIP_ROOT_DIR} and
+\code{getOption("pipfun.working_dir")}. The resolved path is also saved to
+\code{options(pipfun.main_dir)} for downstream packages.}
 
 \item{alias_include_release}{logical: when \code{TRUE}, release-specific
 aliases will include the release string (useful for coexisting

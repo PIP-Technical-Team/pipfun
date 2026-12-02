@@ -12,7 +12,9 @@ set_pip_folders(
 )
 }
 \arguments{
-\item{main_dir}{character: top-level directory where PIP repositories are stored.}
+\item{main_dir}{character: top-level directory where PIP repositories are
+stored. Defaults to \code{getOption("pipfun.main_dir")}. A missing or root-less
+default is resolved from \code{PIP_ROOT_DIR} and \code{getOption("pipfun.working_dir")}.}
 
 \item{release}{character: release identifier (e.g. a date string). If
 \code{NULL}, the latest release is resolved via \code{get_latest_pip_release()}.}
