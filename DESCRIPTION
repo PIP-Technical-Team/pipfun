@@ -49,5 +49,5 @@ VignetteBuilder: knitr
 Depends: 
     R (>= 4.3.0)
 Remotes: 
-    github::randrescastaneda/stamp@4a1fa5d92313aa223296fae0e29cf3446a314aea
+    github::randrescastaneda/stamp@95890411e8bf9db842593c2b0ab68ec4f2a66b25
 Config/roxygen2/version: 8.0.0
