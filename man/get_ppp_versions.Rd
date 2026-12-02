@@ -10,7 +10,7 @@ get_ppp_versions()
 get_latest_ppp_versions(ppps = getOption("pipfun.ppps"))
 }
 \arguments{
-\item{ppps}{numeric: vector of PPP years.}
+\item{ppps}{numeric: vector of PPP years. Defaults to \code{getOption("pipfun.ppps")}.}
 }
 \value{
 data frame with all PPP years and versions available

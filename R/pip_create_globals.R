@@ -169,8 +169,7 @@ pip_create_globals <-
 
     # Main output folder
     glbs$OUT_DIR_PC   <- fs::path(out_dir,
-                                  'pip_ingestion_pipeline/pc_data/output-tfs-sync/ITSES-POVERTYSCORE-DATA/') |>
-      fs::dir_create()
+                                  'pip_ingestion_pipeline/pc_data/output-tfs-sync/ITSES-POVERTYSCORE-DATA/')
 
     if (isTRUE(create_dir)) {
       create_directories(glbs)
@@ -193,8 +192,11 @@ pip_create_globals <-
     out_path_pc     <- fs::path(glbs$OUT_DIR_PC, vintage_dir)
 
 
-    glbs$available_OUT_DIR_PC <- fs::dir_ls(path = glbs$OUT_DIR_PC,
-                                            type = "directory")
+    glbs$available_OUT_DIR_PC <- if (fs::dir_exists(glbs$OUT_DIR_PC)) {
+      fs::dir_ls(path = glbs$OUT_DIR_PC, type = "directory")
+    } else {
+      fs::path()
+    }
     # Final survey data output dir
     glbs$OUT_SVY_DIR_PC   <- fs::path(out_path_pc, '/survey_data/')
 
@@ -351,9 +353,13 @@ check_and_create <- function(dir,
 
         # computations
         # create vintage dir for PC
-        available_paths <- fs::dir_ls(dir,
-                                      type = "directory",
-                                      regexp = vintage_pattern)
+        available_paths <- if (fs::dir_exists(dir)) {
+          fs::dir_ls(dir,
+                     type = "directory",
+                     regexp = vintage_pattern)
+        } else {
+          fs::path()
+        }
 
 
         # all available directories

@@ -1,6 +1,4 @@
 
-working_dir <- "PIP_ingestion_pipeline_v2" # Remember to update in default options as well.
-
 pipfun_default_options <- list(
   pipfun.verbose = TRUE,
   pipfun.ghowner = "PIP-Technical-Team",
@@ -10,8 +8,7 @@ pipfun_default_options <- list(
   pipfun.log.default = "default",
   pipfun.log_init.ow = FALSE,
   pipfun.confirm_remove = FALSE,
-  pipfun.working_dir = "PIP_ingestion_pipeline_v2", # Needed for Rossana's workflow
-  pipfun.main_dir = fs::path(Sys.getenv("PIP_ROOT_DIR"), working_dir)
+  pipfun.working_dir = "PIP_ingestion_pipeline_v2" # Needed for Rossana's workflow
 )
 
 .onLoad <- function(libname, pkgname) {
@@ -22,6 +19,11 @@ pipfun_default_options <- list(
   op    <- options()
   toset <- !(names(pipfun_default_options) %in% names(op))
   if (any(toset)) options(pipfun_default_options[toset])
+
+  if (is.null(getOption("pipfun.main_dir"))) {
+    options(pipfun.main_dir = fs::path(Sys.getenv("PIP_ROOT_DIR"),
+                                       getOption("pipfun.working_dir")))
+  }
 
   #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   ## defined values --------

@@ -33,6 +33,9 @@
 #' @param creds optional GitHub credentials object passed to GitHub helpers.
 #' @param main_dir character: top-level directory where all PIP data
 #'   repositories live. Defaults to `getOption("pipfun.main_dir")`.
+#'   A missing or root-less default is resolved from `PIP_ROOT_DIR` and
+#'   `getOption("pipfun.working_dir")`. The resolved path is also saved to
+#'   `options(pipfun.main_dir)` for downstream packages.
 #' @param alias_include_release logical: when `TRUE`, release-specific
 #'   aliases will include the release string (useful for coexisting
 #'   releases in a single stamp root).
@@ -76,6 +79,9 @@ setup_working_release <- function(release  = NULL,
     ))
   }
 
+  main_dir <- resolve_main_dir(main_dir)
+  options(pipfun.main_dir = main_dir)
+
   # ------------------------------------------------------------------
   # Resolve release metadata (either latest or specified release)
   # - We keep release resolution separate to make testing easier.
@@ -109,11 +115,7 @@ setup_working_release <- function(release  = NULL,
   # ------------------------------------------------------------------
   gls <- pip_create_globals(
     create_dir = FALSE,
-    vintage = list(
-      release  = release,
-      ppp_year = ppp,
-      identity = identity
-    ),
+    vintage = NULL,
     verbose = verbose,
     ...
   )
@@ -133,7 +135,8 @@ setup_working_release <- function(release  = NULL,
   folder_paths <- set_pip_folders(
     main_dir = main_dir,
     release  = pr[, release],
-    identity = pr[, identity]
+    identity = pr[, identity],
+    verbose  = verbose
   )
 
   # ------------------------------------------------------------------
@@ -169,6 +172,31 @@ setup_working_release <- function(release  = NULL,
   invisible(wr)
 }
 
+resolve_main_dir <- function(main_dir,
+                              root_dir = Sys.getenv("PIP_ROOT_DIR"),
+                              working_dir = getOption("pipfun.working_dir")) {
+  if (is.null(main_dir)) {
+    main_dir <- ""
+  }
+
+  if (!is.character(main_dir) || length(main_dir) != 1L || is.na(main_dir)) {
+    cli::cli_abort("{.arg main_dir} must be a single, non-missing character path.")
+  }
+
+  if (nzchar(main_dir) && fs::path(main_dir) != fs::path("", working_dir)) {
+    return(fs::path(main_dir))
+  }
+
+  if (!nzchar(root_dir)) {
+    cli::cli_abort(c(
+      "The PIP data root is not configured.",
+      i = "Set {.envvar PIP_ROOT_DIR}, supply {.arg main_dir}, or set {.code options(pipfun.main_dir = ...)}."
+    ))
+  }
+
+  fs::path(root_dir, working_dir)
+}
+
 
 
 
@@ -182,7 +210,9 @@ setup_working_release <- function(release  = NULL,
 #' has not already been initialized. The `rt` suffix (release_identity)
 #' is appended to release-specific folders so multiple releases can coexist.
 #'
-#' @param main_dir character: top-level directory where PIP repositories are stored.
+#' @param main_dir character: top-level directory where PIP repositories are
+#'   stored. Defaults to `getOption("pipfun.main_dir")`. A missing or root-less
+#'   default is resolved from `PIP_ROOT_DIR` and `getOption("pipfun.working_dir")`.
 #' @param release character: release identifier (e.g. a date string). If
 #'   `NULL`, the latest release is resolved via `get_latest_pip_release()`.
 #' @param identity character: identity token used as suffix. Default comes
@@ -209,6 +239,7 @@ set_pip_folders <- function(
 ) {
   # Validate inputs
   identity <- match.arg(identity)
+  main_dir <- resolve_main_dir(main_dir)
   if (is.null(release)) {
     release <- get_latest_pip_release() |> _[, release]
   }
