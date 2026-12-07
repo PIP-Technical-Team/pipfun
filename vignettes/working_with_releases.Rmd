@@ -16,7 +16,6 @@ knitr::opts_chunk$set(
 ```
 
 ```{r setup, include = FALSE}
-# devtools::load_all(".")  # Ensure the package is loaded
 library(pipfun)
 ```
 
@@ -39,39 +38,83 @@ A working release defines:
 
 Setting a working release ensures a consistent, reproducible, and isolated data layout for each release.
 
-All release-related state is stored internally in the package’s private .pipenv environment.
+All release-related state is stored internally in the package's private `.pipenv` environment.
+
+Registering a new release (or removing one) in the GitHub metadata is a separate step handled by `new_pip_release()` and `remove_pip_release()`; see the *PIP Release Management* vignette. This vignette covers what happens locally once a release is registered.
 
 # 1. Set up a release
-The entry point is the function `setup_working_release()`, which takes care of all the necessary steps to set up a working release environment. You can specify the release identifier, identity, PPP round, and other parameters, or simply use the defaults to set up the latest release.
 
-* identity must match one of getOption("pipfun.identities")
+The entry point is the function `setup_working_release()`, which takes care of all the necessary steps to set up a working release environment. Its main arguments are:
 
-* ppp must match one of getOption("pipfun.ppps")
+* `release`: a specific release identifier (e.g., `"20241105"`). If `NULL` (default), the latest release for the chosen `identity` is used.
 
-* Invalid values trigger informative errors.
+* `identity`: must match one of `getOption("pipfun.identities")`. The first value is the default.
+
+* `ppp`: must match one of `getOption("pipfun.ppps")`. Defaults to the first value (the most recent PPP round).
+
+* `main_dir`: top-level directory where all PIP repositories live (see below).
+
+* `alias_include_release`: whether release-specific aliases include the release string (see section 3).
+
+* `creds`: optional GitHub credentials.
+
+* `...`: passed to `pip_create_globals()` (for instance, `root_dir`).
+
+Invalid values trigger informative errors.
 
 ```{r setup-release}
 creds <- get_github_creds()
 (wr <- setup_working_release(creds = creds))
-
 ```
 
-Notice that, by default, the working release will correspond to the latest release of the most recent PPP round. If you try to setup the same release more than once, you'll get an error because there is release already in the `.pipenv` environment.
+By default, the working release corresponds to the latest release of the default identity, using the most recent PPP round.
 
-```{r setup-error, error=TRUE}
-(wr <- setup_working_release(creds = creds))
+To work with a specific release that is already registered:
 
+```{r setup-specific}
+wr <- setup_working_release(release  = "20241105",
+                            identity = "TEST",
+                            creds    = creds)
 ```
 
-If you need to set the environment again, you need to either restart your R session or use argument `force = TRUE`
+If you call `setup_working_release()` again, the release is resolved again and the state stored in `.pipenv` is overwritten. The `force` argument is currently reserved for future use and has no effect.
+
+## 1.1 Where are the folders created?
+
+`main_dir` selects the root directory of the PIP repositories.
+
+* If you supply `main_dir`, that path is used.
+
+* Otherwise, `getOption("pipfun.main_dir")` is used.
+
+* If that option is missing or root-less, the path is built from the `PIP_ROOT_DIR` environment variable and `getOption("pipfun.working_dir")`.
+
+* If none of these is available, setup aborts with an error asking you to set `PIP_ROOT_DIR`, supply `main_dir`, or set `options(pipfun.main_dir = ...)`.
+
+The resolved path is saved back to `options(pipfun.main_dir)` so downstream packages can use it. The `root_dir` argument, passed through `...` to `pip_create_globals()`, controls the root used for the shared globals. For example, to work in a temporary location without touching `PIP_ROOT_DIR`:
+
+```{r setup-main-dir}
+root_dir <- fs::path(tempdir(), "pip-test-root")
+main_dir <- fs::path(root_dir, "PIP_ingestion_pipeline_v2")
+
+wr <- setup_working_release(release  = "20241105",
+                            identity = "TEST",
+                            main_dir = main_dir,
+                            root_dir = root_dir,
+                            creds    = creds)
+```
 
 # 2. What happens internally?
 
 `setup_working_release()` deliberately separates responsibilities:
 
+**Validate inputs and resolve `main_dir`**
+
+`identity` and `ppp` are validated, `resolve_main_dir()` finds the root directory, and `options(pipfun.main_dir)` is updated.
+
 **Resolve release metadata**
 
-`get_latest_pip_release()` or `get_pip_releases()` + `find_release()`
+If `release` is `NULL`, `get_latest_pip_release(identity = ...)` is used. Otherwise, `get_pip_releases()` + `find_release()` look for the requested `(release, identity)` pair, and abort if it is not registered.
 
 **Create global metadata**
 
@@ -87,7 +130,7 @@ If you need to set the environment again, you need to either restart your R sess
 
 **Persist state**
 
-Objects are stored in .pipenv:
+Objects are stored in `.pipenv`:
 
 `stamp_root`
 
@@ -103,58 +146,76 @@ This separation makes the system easier to test and reason about.
 
 ## 2.1 Directory structure
 
-The function `set_pip_folders()` creates and returns the canonical folder layout for a release.
+The function `set_pip_folders()` creates and returns the canonical folder layout for a release. It also initializes the `.stamp` project at `main_dir` if it does not exist yet.
 
-Release-specific folders use the suffix:
+Some folders are release-specific and use the suffix `<release>_<identity>` (written `<rt>` below), which allows multiple releases to coexist safely. Others are shared by all releases.
 
-<release>_<identity>
+```
+main_dir/
+|-- aux_repository/
+|   |-- aux_data/<rt>
+|   `-- aux_metadata/<rt>
+|-- dlw_repository/
+|   |-- dlw_data
+|   |-- dlw_inventory
+|   `-- dlw_metadata/<rt>
+`-- pip_repository/
+    |-- pip_data/
+    |   |-- surveys
+    |   |-- master_inventory
+    |   `-- surveys_metadata/<rt>
+    `-- pip_inventory/<rt>
+```
 
-This allows multiple releases to coexist safely.
+The returned object (class `pip_folder_paths`) contains:
 
-The returned object contains:
-
+* `stamp_root`
 * `aux_data`
 * `aux_metadata`
 * `dlw_data`
 * `dlw_inventory`
 * `dlw_metadata`
-* `pip_data`
-* `pip_metadata`
+* `pip_data` (the `surveys` folder)
+* `pip_metadata` (the `surveys_metadata/<rt>` folder)
 * `pip_inventory`
 * `pip_master_inventory`
-* `stamp_root`
 
-You do not call `set_pip_folders()` directly —
-it is called automatically by `setup_working_release()`.
+You do not need to call `set_pip_folders()` directly; it is called automatically by `setup_working_release()`.
 
 # 3. Stamp aliases
 
-Each folder is registered as a stamp alias.
+Each folder (except `stamp_root`) is registered as a stamp alias, so downstream code can reference repositories by short names instead of full paths.
 
-Example aliases:
+| Folder key           | Alias      | Release-specific alias |
+|----------------------|------------|------------------------|
+| aux_data             | aux        | yes                    |
+| aux_metadata         | aux_meta   | yes                    |
+| dlw_data             | dlw        | no                     |
+| dlw_inventory        | dlw_inv    | no                     |
+| dlw_metadata         | dlw_meta   | yes                    |
+| pip_data             | pip        | no                     |
+| pip_metadata         | pip_meta   | yes                    |
+| pip_inventory        | pip_inv    | yes                    |
+| pip_master_inventory | pip_master | no                     |
 
-| Folder key       | Alias      |
-|------------------|------------|
-| aux_data         | aux        |
-| pip_metadata     | pip_meta   |
-| pip_inventory    | pip_inv    |
-
-Aliases allow downstream code to reference repositories by short names instead of full paths.
-
-If you want release-specific aliases:
+If you want release-specific aliases, set `alias_include_release = TRUE`:
 
 ```{r}
-setup_working_release(alias_include_release = TRUE)
+setup_working_release(release  = "20241105",
+                      identity = "TEST",
+                      alias_include_release = TRUE)
 ```
 
-Then aliases like:
+The aliases marked "yes" in the table then get the release appended, e.g.:
 
-`pip_meta_20251211`
+`pip_meta_20241105`
 
-are created for release-specific folders.
+Aliases for shared folders (`dlw`, `dlw_inv`, `pip`, `pip_master`) are unchanged.
 
 # 4. Accessing the active release
+
 ## 4.1 Retrieve working release
+
 ```{r}
 get_wrk_release()
 ```
@@ -162,7 +223,9 @@ get_wrk_release()
 This assigns `wrk_release` in the calling environment:
 
 `wrk_release$release`
+
 `wrk_release$identity`
+
 `wrk_release$ppp`
 
 If no release has been set, the function aborts with a clear message.
@@ -173,7 +236,7 @@ If no release has been set, the function aborts with a clear message.
 get_pip_folders()
 ```
 
-This assigns `pip_folders` in your environment.
+This assigns `pip_folders` in your environment (and returns it invisibly).
 
 To retrieve a specific folder:
 
@@ -182,11 +245,14 @@ get_pip_folders("aux_data")
 ```
 
 ## 4.3 Retrieve aliases
+
 ```{r}
 get_pip_aliases()
 ```
 
-To retrieve a specific alias:
+This returns the named character vector of aliases invisibly. Unlike `get_pip_folders()`, it does not assign the result in your environment, so store it if you need it: `aliases <- get_pip_aliases()`.
+
+To retrieve the alias of a specific folder (indexed by folder key, not by alias):
 
 ```{r}
 get_pip_aliases("pip_metadata")
@@ -194,7 +260,7 @@ get_pip_aliases("pip_metadata")
 
 # 5. The .pipenv environment
 
-All state is stored in the internal .pipenv environment.
+All state is stored in the internal `.pipenv` environment.
 
 Stored objects include:
 
@@ -208,26 +274,32 @@ Stored objects include:
 
 * `stamp_root`
 
+* `releases` (the release table saved by `get_pip_releases()`)
+
 These are accessed indirectly through helper functions such as:
 
 ```{r}
 get_from_pipenv("wrk_release")
 get_from_pipenv("gls")
+get_from_pipenv("releases")
 ```
 
-Users should generally rely on the public accessors instead of interacting with .pipenv directly.
+Users should generally rely on the public accessors instead of interacting with `.pipenv` directly.
 
 # 6. Recommended workflow
 
 A typical session:
 
-### 1. Set release
+### 1. Register the release (only if it does not exist yet)
+`new_pip_release()`
+
+### 2. Set the working release
 `setup_working_release()`
 
-### 2. Retrieve release info when needed
+### 3. Retrieve release info when needed
 `get_wrk_release()`
 
-### 3. Access folders or aliases
+### 4. Access folders or aliases
 `get_pip_folders()`
 `get_pip_aliases()`
 
@@ -245,10 +317,6 @@ The working release system provides:
 
 * Registered stamp aliases
 
-* Centralized state management via .pipenv
+* Centralized state management via `.pipenv`
 
 This design ensures that PIP workflows remain reproducible, explicit, and easy to maintain across multiple releases.
-
-
-
-

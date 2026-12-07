@@ -66,7 +66,7 @@ Registration adds a `(release, identity)` row to `releases.csv` on the `releases
 
 ## Working Directories
 
-Use `setup_working_release()` to create the current repository layout and register stamp aliases. In this example, the repositories are stored in a temporary directory.
+Use `setup_working_release()` to create the current repository layout and register stamp aliases (initializing the `.stamp` root at `main_dir` if needed). In this example, the repositories are stored in a temporary directory.
 
 ```{r working-directories}
 root_dir <- fs::path(tempdir(), "pip-test-root")
@@ -84,12 +84,11 @@ Without an explicit `main_dir`, setup uses `getOption("pipfun.main_dir")`. Missi
 
 ## Checking for New Releases
 
-```{r new-release}
-release <- get_pip_releases()
-release
-```
+After registering, call `get_pip_releases()` again (it always queries GitHub, so it returns the latest information) to confirm that the new `(release, identity)` row is present.
 
-The release data is obtained from the GitHub API directly. This guarantees that you always get the latest information. If you need the "releases" available in the  cached data of `.pipenv`, you may use `get_from_pipenv("releases")`. 
+```{r new-release}
+get_pip_releases()
+```
 
 # Removing a PIP Release
 
