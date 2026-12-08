@@ -1,15 +1,28 @@
 #' Create new release for PIP update
 #'
+#' Register or remove release metadata in GitHub without creating or deleting
+#' local data directories. Use [setup_working_release()] to initialize the
+#' repository folders for a registered release.
+#'
 #' @inheritParams create_new_branch
 #' @inheritDotParams get_pip_releases
-#' @param root_dir character: Root directory for PIP data, defaults to `Sys.getenv("PIP_ROOT_DIR")`
+#' @param root_dir Deprecated and ignored here. Supply `main_dir` and `root_dir`
+#'   to [setup_working_release()] to choose local repository and globals paths.
 #' @param release character: release name in the form of "%Y%m%d". Defaults to current date.
 #' @param identity character. Defaults to the first value of `getOption("pipfun.identities")`
-#' @param confirm_remove logical: whether to ask for confirmation before removing folders in `remove_pip_release()`. Defaults to `getOption("pipfun.confirm_remove")`
-#' @param working_dir character: Working directory where files will be created. Defaults to a subdirectory of `root_dir`
-#' @param ppps numeric: vector of PPP years.
+#' @param confirm_remove logical: if `TRUE`, skip the YES/NO confirmation for
+#'   removing release metadata. PROD removals still require the configured
+#'   password. Defaults to `getOption("pipfun.confirm_remove")`.
+#' @param working_dir Deprecated and ignored here. Use `main_dir` in
+#'   [setup_working_release()] to choose local repository paths.
+#' @param ppps Deprecated. Registering a release no longer depends on PPP versions.
 #'
-#' @return invisible TRUE if everything went fine
+#' @return Invisibly returns a list with `aux_dir`, `pc_dir`, and `release_info`.
+#'   `release_info` contains the metadata returned by [save_to_gh()]. The retained
+#'   compatibility fields `aux_dir` and `pc_dir` are `NULL` because local
+#'   directories are no longer managed here.
+#'   If confirmation is declined, `remove_pip_release()` invisibly returns
+#'   `FALSE`.
 #' @export
 #'
 #' @examples
@@ -20,14 +33,26 @@ new_pip_release <-
   function(release     = format(Sys.Date(), "%Y%m%d"),
            identity    = getOption("pipfun.identities"),
            verbose     = getOption("pipfun.verbose"),
-           root_dir    = Sys.getenv("PIP_ROOT_DIR"),
-           working_dir = fs::path(root_dir, getOption("pipfun.working_dir")),
-           ppps        = getOption("pipfun.ppps"),
+           root_dir    = lifecycle::deprecated(),
+           working_dir = lifecycle::deprecated(),
+           ppps        = lifecycle::deprecated(),
            ...) {
 
   identity  <- match.arg(identity)
-  call_args <- mget(setdiff(names(formals()), "..."), envir = environment())
-  check_pip_release_inputs(call_args)
+  check_pip_release_inputs(list(release = release))
+
+  if (!missing(root_dir)) {
+    lifecycle::deprecate_warn("1.0.2", "new_pip_release(root_dir)",
+                              details = "Use setup_working_release() to initialize repository folders.")
+  }
+  if (!missing(working_dir)) {
+    lifecycle::deprecate_warn("1.0.2", "new_pip_release(working_dir)",
+                              details = "Use setup_working_release() to initialize repository folders.")
+  }
+  if (!missing(ppps)) {
+    lifecycle::deprecate_warn("1.0.2", "new_pip_release(ppps)",
+                              details = "Registering a release no longer depends on PPP versions.")
+  }
 
 
   # add new release to pool --------
@@ -46,49 +71,6 @@ new_pip_release <-
                   use.names = TRUE) |>
     unique()
 
-  # get PPP metadata
-  ppp <- get_latest_ppp_versions(ppps = ppps)
-  ppp[, n := .I]
-
-
-  # create folder for welfare data ----
-
-  df <-
-    dt[
-    # expand to match ppp
-    rep(1:.N, nrow(ppp))
-    # merge
-     ][, n := rowid(release, identity)
-       ][ppp, on = "n"]
-
-  df[,
-     `:=`(
-         ppp_rv = paste0("0", ppp_rv),
-         ppp_av = paste0("0", ppp_av)
-       )][,
-     aux_ver := paste(release, identity, sep = "_")
-     ][,
-       pc_ver := paste(release, ppp_year,
-                         ppp_rv, ppp_av,
-                         identity, sep = "_")]
-
-
-  aux_versions <- df[,unique(aux_ver)]
-  pc_versions  <- df[,unique(pc_ver)]
-
-
-  aux_dir <- create_aux_dir(working_dir  = working_dir,
-                            aux_versions = aux_versions)
-
-  pc_dir <- create_pc_dir(working_dir  = working_dir,
-                          pc_versions  = pc_versions)
-
-
-  # Create repo--------
-  # NOTE FOR THE FUTURE: I don't remember what I mean by
-  # "create repo" I guess is it related to create a branch for the new release
-  # in a particular repo, but I'm not sure
-
   # Update release info ----------
 
   release_info <-
@@ -98,65 +80,11 @@ new_pip_release <-
              branch   = mt$branch,
              metadata = mt)
 
-  # Returning list ---------
-  # add here the name of the objects that are wanted to be included in the
-  # returning list
-  ret_obj_names  <- c("aux_dir", "pc_dir", "release_info")
-
-
-  lreturn <- vector("list", length = length(ret_obj_names))
-  for (i in seq_along(ret_obj_names)) {
-    lreturn[[i]] <- get(ret_obj_names[i])
-  }
-
-  names(lreturn) <- ret_obj_names
-  return(invisible(lreturn))
-
-}
-
-
-#' Create auxiliary directories for new release
-#'
-#' @param aux_versions character: name of auxiliary folders. they must come in
-#'   the form "%Y%m%d_`identify`", where `identify` stands for `c("PROD", "INT",
-#'   "TEST")`
-#' @inheritParams new_pip_release
-#'
-#' @rdname create_dir
-#' @keywords internal
-create_aux_dir <- function(aux_versions,
-                           working_dir = fs::path(Sys.getenv("PIP_ROOT_DIR"),
-                                                  getOption("pipfun.working_dir"))
-                           ) {
-
-  wdir    <- fs::path(working_dir, "aux_data")
-  newdirs <- create_dir(wdir, dirs = aux_versions)
-
-  return(newdirs)
-
-}
-
-#' Create poverty calculator directories for new release
-#'
-#' @param pc_versions character: name of auxiliary folders. they must come in
-#'   the form "%Y%m%d_YYYY_MM_AA_`identify`", where `YYYY` stands for the PPP
-#'   year, `MM` stands for the master version of the PPPs,  `AA` refers to the
-#'   adaptation  version of the PPPs, and  `identify` stands for one of
-#'   `c("PROD", "INT", "TEST")`
-#' @inheritParams new_pip_release
-#'
-#' @rdname create_dir
-#' @keywords internal
-create_pc_dir <-
-  function(pc_versions,
-           working_dir = fs::path(Sys.getenv("PIP_ROOT_DIR"),
-                                  getOption("pipfun.working_dir"))
-                          ) {
-
-  wdir    <- fs::path(working_dir, "pc_data")
-  newdirs <- create_dir(wdir, dirs = pc_versions)
-
-  return(newdirs)
+  return(invisible(list(
+    aux_dir = NULL,
+    pc_dir = NULL,
+    release_info = release_info
+  )))
 
 }
 
@@ -168,6 +96,8 @@ create_pc_dir <-
 #' @param wdir chracter: working directory path
 #' @param dirs chracter: directories to be created inside or removed from
 #'   `wdir`
+#' @param verbose logical: print directory messages when `TRUE`.
+#'   Defaults to `getOption("pipfun.verbose")`.
 #'
 #' @return logical vector. the names of the elements correspond to the directory
 #'   paths
@@ -193,48 +123,31 @@ create_dir <- function(wdir, dirs,
 
 
 
-#' Remove a PIP release from folders and Github
+#' Remove a PIP release from GitHub
 #'
 #' CAUTION: Use this functions with care.
 #' @rdname new_pip_release
 #'
-#' @return invisible
 #' @export
 remove_pip_release <-
   function(release,
            identity       = getOption("pipfun.identities"),
            verbose        = getOption("pipfun.verbose"),
-           working_dir    = NULL,
-           ppps           = getOption("pipfun.ppps"),
+           working_dir    = lifecycle::deprecated(),
+           ppps           = lifecycle::deprecated(),
            confirm_remove = getOption("pipfun.confirm_remove"),
            ...) {
   # defenses ----------
   identity  <- match.arg(identity)
-  call_args <- mget(setdiff(names(formals()), "..."), envir = environment())
-  check_pip_release_inputs(call_args)
+  check_pip_release_inputs(list(release = release))
 
-  if (is.null(working_dir)) {
-    root_dir    = Sys.getenv("PIP_ROOT_DIR")
-    official_dir = fs::path(root_dir,
-                           getOption("pipfun.working_dir"))
-
-    selection <- menu(choices =
-                        c(official_dir,
-                          "select your own dir"),
-         title = "Select from where you want to delete the data")
-    if (selection == 1) {
-      working_dir <- official_dir
-    } else if (selection == 2) {
-      cli::cli_abort("implement browse or something like that... (DEVELOPMENT) ")
-    } else {
-      cli::cli_abort("option not allowed")
-    }
-
-  } else {
-    end_of_dir <- fs::path_file(working_dir)
-    if (end_of_dir != getOption("pipfun.working_dir")) {
-      working_dir <- fs::path(working_dir, getOption("pipfun.working_dir"))
-    }
+  if (!missing(working_dir)) {
+    lifecycle::deprecate_warn("1.0.2", "remove_pip_release(working_dir)",
+                              details = "Removing release metadata no longer deletes local directories.")
+  }
+  if (!missing(ppps)) {
+    lifecycle::deprecate_warn("1.0.2", "remove_pip_release(ppps)",
+                              details = "Removing a release no longer depends on PPP versions.")
   }
 
   # add new release to pool --------
@@ -250,63 +163,30 @@ remove_pip_release <-
                  release = release,
                  identity = identity)
 
-  # get PPP metadata
-  ppp <- get_latest_ppp_versions(ppps = ppps)
-  ppp[, n := .I]
-
   # update release data
   dt <-  pr[!filtered_pr, on = c("release", "identity")]
 
-  # remove folder for welfare data ----
-  ## get versions id -----------
-  # This part must be converted into a function because it is repeated in
-  # new_pip_releases() as well.
-  df <-
-    filtered_pr[
-      # expand to match ppp
-      rep(1:.N, nrow(ppp))
-      # merge
-    ][, n := rowid(release, identity)
-    ][ppp, on = "n"]
-
-  df[,
-     `:=`(
-       ppp_rv = paste0("0", ppp_rv),
-       ppp_av = paste0("0", ppp_av)
-     )][,
-        aux_ver := paste(release, identity, sep = "_")
-     ][,
-       pc_ver := paste(release, ppp_year,
-                       ppp_rv, ppp_av,
-                       identity, sep = "_")]
-
-
-  aux_versions <- df[,unique(aux_ver)]
-  pc_versions  <- df[,unique(pc_ver)]
-
-  ## actual removal of dirs -----------
   if (confirm_remove == FALSE) {
-    cli::cli_alert_danger("Are you sure you want to delete
-                  {.file {c(aux_versions, pc_versions)}} folders?")
+    cli::cli_alert_danger("Are you sure you want to remove release
+                          {.field {release}} ({.field {identity}}) from GitHub?")
     selection <- menu(choices = c("NO", "YES"),
                       title = "")
     if (selection != 2) {
-      cli::cli_alert_danger("no folders were deleted")
+      cli::cli_alert_danger("release was not removed")
       return(invisible(FALSE))
     }
   }
 
-  if (identity == "PROD" & working_dir == pip_off_folder_v2) {
-    pass <- readline("Enter password to delete folder: ")
+  if (identity == "PROD") {
+    if (!is.character(pip_off_v2_pass) || length(pip_off_v2_pass) != 1L ||
+        is.na(pip_off_v2_pass) || !nzchar(pip_off_v2_pass)) {
+      cli::cli_abort("The PROD release removal password is not configured.")
+    }
+    pass <- read_release_password()
     if (pass != pip_off_v2_pass) {
       cli::cli_abort("Password incorrect")
     }
   }
-    aux_dir <- remove_aux_dir(working_dir  = working_dir,
-                              aux_versions = aux_versions)
-
-    pc_dir <- remove_pc_dir(working_dir  = working_dir,
-                            pc_versions  = pc_versions)
 
 
   # Update release info ----------
@@ -319,38 +199,16 @@ remove_pip_release <-
                branch   = mt$branch,
                metadata = mt)
 
-  # Returning list ---------
-  # add here the name of the objects that are wanted to be included in the
-  # returning list
-  ret_obj_names  <- c("aux_dir", "pc_dir", "release_info")
-
-
-  lreturn <- vector("list", length = length(ret_obj_names))
-  for (i in seq_along(ret_obj_names)) {
-    lreturn[[i]] <- get(ret_obj_names[i])
-  }
-
-  names(lreturn) <- ret_obj_names
-  return(invisible(lreturn))
+  return(invisible(list(
+    aux_dir = NULL,
+    pc_dir = NULL,
+    release_info = release_info
+  )))
 
 }
 
-remove_aux_dir <-
-  function(aux_versions, working_dir) {
-
-  wdir        <- fs::path(working_dir, "aux_data")
-  remove_dir(wdir, dirs = aux_versions)
-
-}
-
-remove_pc_dir <-
-  function(pc_versions,
-           working_dir = fs::path(Sys.getenv("PIP_ROOT_DIR"),
-                                  getOption("pipfun.working_dir"))
-  ) {
-
-    wdir        <- fs::path(working_dir, "pc_data")
-    remove_dir(wdir, dirs = pc_versions)
+read_release_password <- function() {
+  readline("Enter password to remove PROD release: ")
 }
 
 
@@ -478,10 +336,7 @@ check_pip_release_inputs <- function(call_args) {
                      You provided {.strong {release}}")
   }
 
-  if (exists("working_dir", envir = environment(), inherits = FALSE)) {
-    if (!is.null(working_dir) && !fs::dir_exists(working_dir))
-      cli::cli_alert_danger("Directory {.file {working_dir}} does not exist. Please check")
-  }
+  invisible(TRUE)
 }
 
 

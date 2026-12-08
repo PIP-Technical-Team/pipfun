@@ -53,7 +53,7 @@ get_ppp_versions <- function() {
 }
 
 #' @rdname get_ppp_versions
-#' @inheritParams new_pip_release
+#' @param ppps numeric: vector of PPP years. Defaults to `getOption("pipfun.ppps")`.
 #' @return data frame with most recent versions for `ppps` selected
 #' @export
 get_latest_ppp_versions <- function(ppps = getOption("pipfun.ppps")) {

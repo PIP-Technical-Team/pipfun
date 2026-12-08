@@ -9,7 +9,7 @@ test_that("integration: branch lifecycle works", {
   owner <- getOption("pipfun.ghowner")
   repo <- "aux_test"
   identity <- getOption("pipfun.identities")[1]
-  root_dir <- tempdir()
+  main_dir <- withr::local_tempdir()
 
   base_date <- format(Sys.Date(), "%Y%m%d")
   release <- base_date
@@ -18,14 +18,13 @@ test_that("integration: branch lifecycle works", {
   # Create release
   new_pip_release(
     release = release,
-    identity = identity,
-    root_dir = root_dir
+    identity = identity
   )
 
   setup_working_release(
     release = release,
     identity = identity,
-    root_dir = root_dir
+    main_dir = main_dir
   )
 
   # Create branch

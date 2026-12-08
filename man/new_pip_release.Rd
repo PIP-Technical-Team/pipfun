@@ -9,9 +9,9 @@ new_pip_release(
   release = format(Sys.Date(), "\%Y\%m\%d"),
   identity = getOption("pipfun.identities"),
   verbose = getOption("pipfun.verbose"),
-  root_dir = Sys.getenv("PIP_ROOT_DIR"),
-  working_dir = fs::path(root_dir, getOption("pipfun.working_dir")),
-  ppps = getOption("pipfun.ppps"),
+  root_dir = lifecycle::deprecated(),
+  working_dir = lifecycle::deprecated(),
+  ppps = lifecycle::deprecated(),
   ...
 )
 
@@ -19,8 +19,8 @@ remove_pip_release(
   release,
   identity = getOption("pipfun.identities"),
   verbose = getOption("pipfun.verbose"),
-  working_dir = NULL,
-  ppps = getOption("pipfun.ppps"),
+  working_dir = lifecycle::deprecated(),
+  ppps = lifecycle::deprecated(),
   confirm_remove = getOption("pipfun.confirm_remove"),
   ...
 )
@@ -33,11 +33,13 @@ remove_pip_release(
 \item{verbose}{A logical: whether to print detailed messages
 about the process. The default is \code{TRUE}}
 
-\item{root_dir}{character: Root directory for PIP data, defaults to \code{Sys.getenv("PIP_ROOT_DIR")}}
+\item{root_dir}{Deprecated and ignored here. Supply \code{main_dir} and \code{root_dir}
+to \code{\link[=setup_working_release]{setup_working_release()}} to choose local repository and globals paths.}
 
-\item{working_dir}{character: Working directory where files will be created. Defaults to a subdirectory of \code{root_dir}}
+\item{working_dir}{Deprecated and ignored here. Use \code{main_dir} in
+\code{\link[=setup_working_release]{setup_working_release()}} to choose local repository paths.}
 
-\item{ppps}{numeric: vector of PPP years.}
+\item{ppps}{Deprecated. Registering a release no longer depends on PPP versions.}
 
 \item{...}{
   Arguments passed on to \code{\link{get_pip_releases}}
@@ -49,14 +51,23 @@ about the process. The default is \code{TRUE}}
     \item{\code{creds}}{list. Basically, it is \code{get_github_creds()}}
   }}
 
-\item{confirm_remove}{logical: whether to ask for confirmation before removing folders in \code{remove_pip_release()}. Defaults to \code{getOption("pipfun.confirm_remove")}}
+\item{confirm_remove}{logical: if \code{TRUE}, skip the YES/NO confirmation for
+removing release metadata. PROD removals still require the configured
+password. Defaults to \code{getOption("pipfun.confirm_remove")}.}
 }
 \value{
-invisible TRUE if everything went fine
-
-invisible
+Invisibly returns a list with \code{aux_dir}, \code{pc_dir}, and \code{release_info}.
+\code{release_info} contains the metadata returned by \code{\link[=save_to_gh]{save_to_gh()}}. The retained
+compatibility fields \code{aux_dir} and \code{pc_dir} are \code{NULL} because local
+directories are no longer managed here.
+If confirmation is declined, \code{remove_pip_release()} invisibly returns
+\code{FALSE}.
 }
 \description{
+Register or remove release metadata in GitHub without creating or deleting
+local data directories. Use \code{\link[=setup_working_release]{setup_working_release()}} to initialize the
+repository folders for a registered release.
+
 CAUTION: Use this functions with care.
 }
 \examples{
