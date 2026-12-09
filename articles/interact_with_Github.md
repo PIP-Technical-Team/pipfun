@@ -48,6 +48,9 @@ foundational, lower-level functions that provide core metadata and file
 information. We will then move towards the higher-level, more abstracted
 functions that make complex tasks easier.
 
+Run the read examples below in an R session with access to the named
+repositories.
+
 ### Retrieving File Metadata from GitHub
 
 Every file stored in a GitHub repository contains a rich set of
@@ -70,12 +73,8 @@ ghf_info <- get_file_info_from_gh(
   file_path = "releases.csv",
   branch    = "releases"
 )
-#> Git credentials are missing or invalid in non-interactive mode.
 
 names(ghf_info)
-#>  [1] "name"         "path"         "sha"          "size"         "url"         
-#>  [6] "html_url"     "git_url"      "download_url" "type"         "content"     
-#> [11] "encoding"     "_links"       "owner"        "repo"         "branch"
 ```
 
 In this example, we use the function to get information about the file
@@ -110,12 +109,8 @@ gh_branch_info <- get_branch_info_from_gh(
   repo      = "aux_ppp",
   branch    = "DEV"
 )
-#> Git credentials are missing or invalid in non-interactive mode.
 
 names(gh_branch_info)
-#> [1] "name"           "commit"         "_links"         "protected"     
-#> [5] "protection"     "protection_url" "owner"          "repo"          
-#> [9] "branch"
 ```
 
 ### Downloading a File from GitHub and Reading from Local Drive
@@ -153,17 +148,8 @@ dt  <- get_file_from_gh(owner     = getOption("pipfun.ghowner"),
                 repo      = "pip_info",
                 file_path = "releases.csv",
                 branch    = "releases")
-#> Git credentials are missing or invalid in non-interactive mode.
 
 head(dt)
-#>     release identity
-#>       <int>   <char>
-#> 1: 20240326     PROD
-#> 2: 20241101     PROD
-#> 3: 20250203     TEST
-#> 4: 20250501     TEST
-#> 5: 20250711     TEST
-#> 6: 20250717     TEST
 ```
 
 ## Saving Data to GitHub

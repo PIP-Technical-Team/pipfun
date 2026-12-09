@@ -41,7 +41,7 @@
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://pip-technical-team.github.io/metapip/">PIP ecosystem</a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://pip-technical-team.github.io/metapip/">MetaPIP · Ecosystem</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -107,6 +107,8 @@ GitHub. Below, we’ll start by introducing the foundational, lower-level
 functions that provide core metadata and file information. We will then
 move towards the higher-level, more abstracted functions that make
 complex tasks easier.</p>
+<p>Run the read examples below in an R session with access to the named
+repositories.</p>
 <div class="section level3">
 <h3 id="retrieving-file-metadata-from-github">Retrieving File Metadata from GitHub<a class="anchor" aria-label="anchor" href="#retrieving-file-metadata-from-github"></a>
 </h3>
@@ -126,12 +128,8 @@ also used to confirm overwriting files in a GitHub repository.</p>
 <span>  file_path <span class="op">=</span> <span class="st">"releases.csv"</span>,</span>
 <span>  branch    <span class="op">=</span> <span class="st">"releases"</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; Git credentials are missing or invalid in non-interactive mode.</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">ghf_info</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  [1] "name"         "path"         "sha"          "size"         "url"         </span></span>
-<span><span class="co">#&gt;  [6] "html_url"     "git_url"      "download_url" "type"         "content"     </span></span>
-<span><span class="co">#&gt; [11] "encoding"     "_links"       "owner"        "repo"         "branch"</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">ghf_info</span><span class="op">)</span></span></code></pre></div>
 <p>In this example, we use the function to get information about the
 file <code>"releases.csv"</code> in the <code>"releases"</code> branch
 of the <code>"pip_info"</code> repository. The <code>owner</code>
@@ -162,12 +160,8 @@ across branches in the repository.</p>
 <span>  repo      <span class="op">=</span> <span class="st">"aux_ppp"</span>,</span>
 <span>  branch    <span class="op">=</span> <span class="st">"DEV"</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; Git credentials are missing or invalid in non-interactive mode.</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">gh_branch_info</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "name"           "commit"         "_links"         "protected"     </span></span>
-<span><span class="co">#&gt; [5] "protection"     "protection_url" "owner"          "repo"          </span></span>
-<span><span class="co">#&gt; [9] "branch"</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">gh_branch_info</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="downloading-a-file-from-github-and-reading-from-local-drive">Downloading a File from GitHub and Reading from Local Drive<a class="anchor" aria-label="anchor" href="#downloading-a-file-from-github-and-reading-from-local-drive"></a>
@@ -199,17 +193,8 @@ steps needed to handle each format.</p>
 <span>                repo      <span class="op">=</span> <span class="st">"pip_info"</span>,</span>
 <span>                file_path <span class="op">=</span> <span class="st">"releases.csv"</span>,</span>
 <span>                branch    <span class="op">=</span> <span class="st">"releases"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Git credentials are missing or invalid in non-interactive mode.</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">dt</span><span class="op">)</span></span>
-<span><span class="co">#&gt;     release identity</span></span>
-<span><span class="co">#&gt;       &lt;int&gt;   &lt;char&gt;</span></span>
-<span><span class="co">#&gt; 1: 20240326     PROD</span></span>
-<span><span class="co">#&gt; 2: 20241101     PROD</span></span>
-<span><span class="co">#&gt; 3: 20250203     TEST</span></span>
-<span><span class="co">#&gt; 4: 20250501     TEST</span></span>
-<span><span class="co">#&gt; 5: 20250711     TEST</span></span>
-<span><span class="co">#&gt; 6: 20250717     TEST</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">dt</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">
