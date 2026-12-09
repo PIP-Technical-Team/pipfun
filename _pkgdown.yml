@@ -1,4 +1,96 @@
 url: https://pip-technical-team.github.io/pipfun/
 template:
   bootstrap: 5
-
+  bslib:
+    primary: '#503C73'
+    navbar-bg: '#102a43'
+home:
+  title: Use the shared PIP workflow tools
+  description: Find release management, package utilities, GitHub operations and logging helpers
+    used across PIP repositories.
+navbar:
+  light_switch: false
+  bg: dark
+  type: dark
+  structure:
+    left:
+    - intro
+    - reference
+    - articles
+    - news
+    - ecosystem
+    right:
+    - search
+    - github
+  components:
+    ecosystem:
+      text: PIP ecosystem
+      href: https://pip-technical-team.github.io/metapip/
+reference:
+- title: Working releases and versions
+  contents:
+  - get_latest_pip_release
+  - get_pip_releases
+  - get_ppp_versions
+  - get_wrk_release
+  - log_versions
+  - new_pip_release
+  - pip_create_vintage
+  - setup_working_release
+  - sync_release_branch
+- title: Logging
+  contents:
+  - log_add
+  - log_exists
+  - log_filter
+  - log_get
+  - log_has_errors
+  - log_info
+  - log_init
+  - log_load
+  - log_names
+  - log_reset
+  - log_save
+  - log_save_checkpoint
+  - log_show
+  - log_summary
+- title: GitHub and branches
+  contents:
+  - compare_branch_content
+  - compare_branches_sha
+  - confirm_branch_exists
+  - create_new_branch
+  - delete_branch
+  - get_branch_info_from_gh
+  - get_file_from_gh
+  - get_file_info_from_gh
+  - get_github_creds
+  - get_repo_branches
+  - load_all_from_gh
+  - load_from_gh
+  - merge_branch_into
+  - save_to_gh
+  - update_branches
+- title: Package and environment tools
+  contents:
+  - add_gls_to_env
+  - check_pkg_active
+  - get_from_pipenv
+  - get_pipenv
+  - pip_create_globals
+  - set_in_pipenv
+- title: Other functions and data
+  contents:
+  - all_args
+  - create_dir
+  - get_pip_aliases
+  - get_pip_folders
+  - inspect_args
+  - is_private_repo
+  - new_secret
+  - pip_sign_save
+  - pipfun
+  - pipinstall
+  - print.pip_boards
+  - print.secret
+  - set_pip_folders
