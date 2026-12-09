@@ -22,6 +22,9 @@ set_pip_folders(
 - main_dir:
 
   character: top-level directory where PIP repositories are stored.
+  Defaults to `getOption("pipfun.main_dir")`. A missing or root-less
+  default is resolved from `PIP_ROOT_DIR` and
+  `getOption("pipfun.working_dir")`.
 
 - release:
 
@@ -49,6 +52,7 @@ A named list of paths (class `pip_folder_paths`) containing
 ## Examples
 
 ``` r
+
 if (FALSE) { # \dontrun{
 set_pip_folders(main_dir = "~/pip_data", release = "20251211")
 } # }

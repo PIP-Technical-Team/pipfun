@@ -1,6 +1,7 @@
 # Tools for GitHub Interaction
 
 ``` r
+
 library(pipfun)
 ```
 
@@ -62,6 +63,7 @@ To retrieve this metadata, you can use the
 function as follows:
 
 ``` r
+
 ghf_info <- get_file_info_from_gh(
   owner     = getOption("pipfun.ghowner"),
   repo      = "pip_info",
@@ -102,6 +104,7 @@ verifying the latest changes, ensuring compliance with branch protection
 rules, or tracking updates across branches in the repository.
 
 ``` r
+
 gh_branch_info <- get_branch_info_from_gh(
   owner     = getOption("pipfun.ghowner"),
   repo      = "aux_ppp",
@@ -145,6 +148,7 @@ commonly encountered in PIP, without worrying about the specific steps
 needed to handle each format.
 
 ``` r
+
 dt  <- get_file_from_gh(owner     = getOption("pipfun.ghowner"),
                 repo      = "pip_info",
                 file_path = "releases.csv",
@@ -196,6 +200,7 @@ This will create a new file named data_example.csv in the DEV branch of
 the aux_test repository.
 
 ``` r
+
 #library(pipfun)
 
 # Example data frame
@@ -215,6 +220,7 @@ the aux_test repository.
 
 ``` r
 
+
 # Updated data frame
 df <- data.frame(a = 6:10, b = letters[6:10])
 
@@ -230,6 +236,7 @@ save_to_gh(
 #### Example 3: Saving the Same Data to the Same File (No Change)
 
 ``` r
+
 # Save the same data to the same file
 result_no_change <- save_to_gh(
   df = df,

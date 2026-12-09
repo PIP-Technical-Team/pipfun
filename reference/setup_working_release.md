@@ -78,7 +78,10 @@ setup_working_release(
 - main_dir:
 
   character: top-level directory where all PIP data repositories live.
-  Defaults to `getOption("pipfun.main_dir")`.
+  Defaults to `getOption("pipfun.main_dir")`. A missing or root-less
+  default is resolved from `PIP_ROOT_DIR` and
+  `getOption("pipfun.working_dir")`. The resolved path is also saved to
+  `options(pipfun.main_dir)` for downstream packages.
 
 - alias_include_release:
 
@@ -114,6 +117,7 @@ The function intentionally separates concerns:
 ## Examples
 
 ``` r
+
 if (FALSE) { # \dontrun{
 setup_working_release()
 } # }

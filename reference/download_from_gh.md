@@ -27,4 +27,4 @@ download_from_gh(url, temp_file, creds = NULL)
 
 ## Value
 
-file of extension in path
+file of extension in [path](https://fs.r-lib.org/reference/path.html)

@@ -13,3 +13,7 @@ Useful links:
 ## Author
 
 **Maintainer**: R.Andres Castaneda <acastanedaa@worldbank.org>
+
+Authors:
+
+- R.Andres Castaneda <acastanedaa@worldbank.org>

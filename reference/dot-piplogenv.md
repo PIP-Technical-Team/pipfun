@@ -8,7 +8,3 @@ package. Each log is stored as a named object within this environment.
 ``` r
 .piplogenv
 ```
-
-## Format
-
-An object of class `environment` of length 1.

@@ -1,6 +1,7 @@
 # PIP Release Management
 
 ``` r
+
 #devtools::load_all(".")
 library(pipfun)
 ```
@@ -21,19 +22,20 @@ repository of the *PIP-Technical-team* GitHub group. To retrieve all
 available releases, run:
 
 ``` r
+
 old_release <- get_pip_releases()
 old_release
 ```
 
-To minimize GitHub API calls,
 [`get_pip_releases()`](https://pip-technical-team.github.io/pipfun/reference/get_pip_releases.md)
-saves results in the `.pipenv` environment. This cached information is
-available for the duration of your session, making it easy to access
-without repeatedly querying the API.
+fetches the current release table from GitHub and also saves a copy in
+the `.pipenv` environment. Use `get_from_pipenv("releases")` to inspect
+that copy without another API call.
 
 For the most recent release, simply use:
 
 ``` r
+
 get_latest_pip_release()
 ```
 
@@ -46,83 +48,90 @@ explicitly. By default, the release date is set to the current date in
 format is incorrect, an error will occur:
 
 ``` r
+
 new_pip_release(release = "10-28-2020") # incorrect date format
 ```
 
-The release identity defaults to “PROD” but can be set to “INT” for
-internal reports or “TEST” for developer testing. Note that “TEST”
-releases are not intended for transparency or replication purposes.
-Their main objective is to provide developers of pip a clear environment
-to experiment with new data and methodologies.
+The release identity defaults to the first value of
+`getOption("pipfun.identities")`, which is “TEST” in the package
+defaults. Use “PROD” for production releases or “INT” for internal
+reports. “TEST” releases are intended for experimentation rather than
+transparency or replication.
 
 ``` r
-tmp_dir <- tempdir()
+
 release_date <- "20241105"
 identity     <-  "TEST"
 
-# Create a New PIP Release (NPR)
-npr <- new_pip_release(release = release_date,
-                       identity = identity,
-                       root_dir = tmp_dir)
-
-
-# npr <- remove_pip_release(release = release_date,
-#                        identity = identity,
-#                        root_dir = tmp_dir)
+results <- new_pip_release(release = release_date,
+                           identity = identity)
+release_info <- results$release_info
 ```
 
-When a new release is created, several steps are performed, all stored
-in the
-[`new_pip_release()`](https://pip-technical-team.github.io/pipfun/reference/new_pip_release.md)
-function’s returned object. You can view auxiliary directories set up in
-the directory specified by the `root_dir` argument. If no directory is
-specified, [pipfun](https://pip-technical-team.github.io/pipfun)
-defaults to an official directory path, provided you have the necessary
-permissions.
+Registration adds a `(release, identity)` row to `releases.csv` on the
+`releases` branch of `pip_info`. It does not create local data
+directories. The registered release is then available to
+[`setup_working_release()`](https://pip-technical-team.github.io/pipfun/reference/setup_working_release.md).
+Temporary local folders do not isolate this GitHub metadata change.
 
 ### Working Directories
 
-In this example, we use a temporary directory.
-
-Auxiliary data directory:
-
-``` r
-npr$aux_dir |> 
-  names() |> 
-  fs::dir_exists()
-```
-
-Poverty Calculator directory:
+Use
+[`setup_working_release()`](https://pip-technical-team.github.io/pipfun/reference/setup_working_release.md)
+to create the current repository layout and register stamp aliases
+(initializing the `.stamp` root at `main_dir` if needed). In this
+example, the repositories are stored in a temporary directory.
 
 ``` r
-npr$pc_dir |> 
-  names() |> 
-  fs::dir_exists()
+
+root_dir <- fs::path(tempdir(), "pip-test-root")
+main_dir <- fs::path(root_dir, "PIP_ingestion_pipeline_v2")
+wr <- setup_working_release(release = release_date,
+                            identity = identity,
+                            main_dir = main_dir,
+                            root_dir = root_dir)
+get_pip_folders()
 ```
+
+`main_dir` selects the repository root, while `root_dir` is passed
+through to
+[`pip_create_globals()`](https://pip-technical-team.github.io/pipfun/reference/pip_create_globals.md)
+for the shared globals. Supplying both as above avoids changing
+`PIP_ROOT_DIR`. The deprecated `root_dir` argument of
+[`new_pip_release()`](https://pip-technical-team.github.io/pipfun/reference/new_pip_release.md)
+is ignored; select local paths in setup instead.
+
+Without an explicit `main_dir`, setup uses
+`getOption("pipfun.main_dir")`. Missing or root-less defaults are
+resolved from `PIP_ROOT_DIR` and `getOption("pipfun.working_dir")`. The
+resolved path is saved back to the option for downstream packages.
 
 ### Checking for New Releases
 
-``` r
-release <- get_pip_releases()
-release
-```
+After registering, call
+[`get_pip_releases()`](https://pip-technical-team.github.io/pipfun/reference/get_pip_releases.md)
+again (it always queries GitHub, so it returns the latest information)
+to confirm that the new `(release, identity)` row is present.
 
-The release data is obtained from the GitHub API directly. This
-guarantees that you always get the latest information. If you need the
-“releases” available in the cached data of `.pipenv`, you may use
-`get_from_pipenv("releases")`.
+``` r
+
+get_pip_releases()
+```
 
 ## Removing a PIP Release
 
 If you need to remove a release, perhaps due to a mistake, use
 [`remove_pip_release()`](https://pip-technical-team.github.io/pipfun/reference/new_pip_release.md).
-This function is irreversible, so use it with caution.
+It removes the matching row from GitHub metadata without deleting local
+folders or files. By default, it asks for YES/NO confirmation. Every
+PROD removal also requires the configured password;
+`confirm_remove = TRUE` skips only the YES/NO prompt.
 
 ``` r
+
 removed_release <- 
   remove_pip_release(release     = release_date, 
-                     identity    = identity, 
-                     working_dir = tmp_dir)
+                     identity    = identity)
 
 # Check that "20241105-TEST" has been removed
 (get_pip_releases())
@@ -134,17 +143,23 @@ Both
 [`new_pip_release()`](https://pip-technical-team.github.io/pipfun/reference/new_pip_release.md)
 and
 [`remove_pip_release()`](https://pip-technical-team.github.io/pipfun/reference/new_pip_release.md)
-act as wrappers around `yyy_aux_dir()` and `yyy_pc_dir()`, where `yyy`
-can be either `create` or `remove`. You can use these helper functions
-independently if desired. Additionally, these functions rely on
-[`save_to_gh()`](https://pip-technical-team.github.io/pipfun/reference/save_to_gh.md),
-a wrapper for [`gh::gh()`](https://gh.r-lib.org/reference/gh.html) that
-facilitates easy interactions with GitHub repositories.
-
-Both
-[`new_pip_release()`](https://pip-technical-team.github.io/pipfun/reference/new_pip_release.md)
+read the release table using
+[`get_pip_releases()`](https://pip-technical-team.github.io/pipfun/reference/get_pip_releases.md)
+and persist metadata changes using
+[`save_to_gh()`](https://pip-technical-team.github.io/pipfun/reference/save_to_gh.md).
+Repository folder setup is handled separately by
+[`setup_working_release()`](https://pip-technical-team.github.io/pipfun/reference/setup_working_release.md)
 and
+[`set_pip_folders()`](https://pip-technical-team.github.io/pipfun/reference/set_pip_folders.md).
+
+Both functions retain the existing result list and return it invisibly.
+Continue using `results$release_info` to inspect the metadata returned
+by
+[`save_to_gh()`](https://pip-technical-team.github.io/pipfun/reference/save_to_gh.md).
+The `aux_dir` and `pc_dir` fields remain present as `NULL` because local
+folders are no longer managed by these functions. The unused `root_dir`,
+`working_dir`, and `ppps` arguments are retained where previously
+accepted, but supplying them emits a deprecation warning. If
+confirmation is declined,
 [`remove_pip_release()`](https://pip-technical-team.github.io/pipfun/reference/new_pip_release.md)
-return a list containing all values produced by the underlying helper
-functions, giving you complete information about the operation’s
-results.
+returns `FALSE` invisibly.

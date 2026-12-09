@@ -1,6 +1,7 @@
 # Functions for managing release branches
 
 ``` r
+
 library(pipfun)
 
 setup_working_release(release = "20250203")
@@ -31,6 +32,7 @@ whether or not the repo has a release branch.
 
 ``` r
 
+
 repo_branches <- get_repo_branches(repo = "aux_ppp",
                   owner = getOption("pipfun.ghowner"))
 
@@ -56,6 +58,7 @@ argument as `NULL` and the function will automatically create the new
 branch of the release that’s been setup.
 
 ``` r
+
 
 create_new_branch(repo = "aux_test",
                   ref_branch = "main"
@@ -93,6 +96,7 @@ identical content. If the tree SHAs for both branches are the same,
 
 ``` r
 
+
 br_compare <- compare_branch_content(repo = "aux_test",
                                      branch1 = "20250203_TEST",
                                      branch2 = "DEV")
@@ -122,6 +126,7 @@ approaches:
 
 ``` r
 
+
 # Approach 1:
 update_branches(repo    = "aux_test",
                 branch1 = "DEV_v2",
@@ -145,6 +150,7 @@ function. Here’s an example that demonstrates creating and subsequently
 deleting a branch:
 
 ``` r
+
 
 # Create a new branch named "to_delete"
 create_new_branch(repo = "aux_test",

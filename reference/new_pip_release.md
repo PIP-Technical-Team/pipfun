@@ -1,5 +1,10 @@
 # Create new release for PIP update
 
+Register or remove release metadata in GitHub without creating or
+deleting local data directories. Use
+[`setup_working_release()`](https://pip-technical-team.github.io/pipfun/reference/setup_working_release.md)
+to initialize the repository folders for a registered release.
+
 CAUTION: Use this functions with care.
 
 ## Usage
@@ -9,9 +14,9 @@ new_pip_release(
   release = format(Sys.Date(), "%Y%m%d"),
   identity = getOption("pipfun.identities"),
   verbose = getOption("pipfun.verbose"),
-  root_dir = Sys.getenv("PIP_ROOT_DIR"),
-  working_dir = fs::path(root_dir, getOption("pipfun.working_dir")),
-  ppps = getOption("pipfun.ppps"),
+  root_dir = lifecycle::deprecated(),
+  working_dir = lifecycle::deprecated(),
+  ppps = lifecycle::deprecated(),
   ...
 )
 
@@ -19,8 +24,8 @@ remove_pip_release(
   release,
   identity = getOption("pipfun.identities"),
   verbose = getOption("pipfun.verbose"),
-  working_dir = NULL,
-  ppps = getOption("pipfun.ppps"),
+  working_dir = lifecycle::deprecated(),
+  ppps = lifecycle::deprecated(),
   confirm_remove = getOption("pipfun.confirm_remove"),
   ...
 )
@@ -45,17 +50,19 @@ remove_pip_release(
 
 - root_dir:
 
-  character: Root directory for PIP data, defaults to
-  `Sys.getenv("PIP_ROOT_DIR")`
+  Deprecated and ignored here. Supply `main_dir` and `root_dir` to
+  [`setup_working_release()`](https://pip-technical-team.github.io/pipfun/reference/setup_working_release.md)
+  to choose local repository and globals paths.
 
 - working_dir:
 
-  character: Working directory where files will be created. Defaults to
-  a subdirectory of `root_dir`
+  Deprecated and ignored here. Use `main_dir` in
+  [`setup_working_release()`](https://pip-technical-team.github.io/pipfun/reference/setup_working_release.md)
+  to choose local repository paths.
 
 - ppps:
 
-  numeric: vector of PPP years.
+  Deprecated. Registering a release no longer depends on PPP versions.
 
 - ...:
 
@@ -85,15 +92,18 @@ remove_pip_release(
 
 - confirm_remove:
 
-  logical: whether to ask for confirmation before removing folders in
-  `remove_pip_release()`. Defaults to
-  `getOption("pipfun.confirm_remove")`
+  logical: if `TRUE`, skip the YES/NO confirmation for removing release
+  metadata. PROD removals still require the configured password.
+  Defaults to `getOption("pipfun.confirm_remove")`.
 
 ## Value
 
-invisible TRUE if everything went fine
-
-invisible
+Invisibly returns a list with `aux_dir`, `pc_dir`, and `release_info`.
+`release_info` contains the metadata returned by
+[`save_to_gh()`](https://pip-technical-team.github.io/pipfun/reference/save_to_gh.md).
+The retained compatibility fields `aux_dir` and `pc_dir` are `NULL`
+because local directories are no longer managed here. If confirmation is
+declined, `remove_pip_release()` invisibly returns `FALSE`.
 
 ## Examples
 

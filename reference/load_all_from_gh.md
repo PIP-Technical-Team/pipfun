@@ -38,7 +38,7 @@ load_all_from_gh(
 
 ## Value
 
-file of extension in path
+file of extension in [path](https://fs.r-lib.org/reference/path.html)
 
 ## Examples
 

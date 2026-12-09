@@ -14,7 +14,7 @@ get_latest_ppp_versions(ppps = getOption("pipfun.ppps"))
 
 - ppps:
 
-  numeric: vector of PPP years.
+  numeric: vector of PPP years. Defaults to `getOption("pipfun.ppps")`.
 
 ## Value
 

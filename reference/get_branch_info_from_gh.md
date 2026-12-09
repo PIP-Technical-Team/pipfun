@@ -60,47 +60,47 @@ get_branch_info_from_gh(owner     = getOption("pipfun.ghowner"),
 #> 
 #> $commit
 #> $commit$sha
-#> [1] "027cc6fbe6b547167e6f21af2dfaebcc620c071d"
+#> [1] "4da97de9d0e727cc53f6f12c4bb640672cbfe479"
 #> 
 #> $commit$node_id
-#> [1] "C_kwDOMtdcOdoAKDAyN2NjNmZiZTZiNTQ3MTY3ZTZmMjFhZjJkZmFlYmNjNjIwYzA3MWQ"
+#> [1] "C_kwDOMtdcOdoAKDRkYTk3ZGU5ZDBlNzI3Y2M1M2Y2ZjEyYzRiYjY0MDY3MmNiZmU0Nzk"
 #> 
 #> $commit$commit
 #> $commit$commit$author
 #> $commit$commit$author$name
-#> [1] "RossanaTat"
+#> [1] "R.Andrés Castañeda"
 #> 
 #> $commit$commit$author$email
-#> [1] "150610573+RossanaTat@users.noreply.github.com"
+#> [1] "acastanedaa@worldbank.org"
 #> 
 #> $commit$commit$author$date
-#> [1] "2026-02-23T14:16:59Z"
+#> [1] "2026-12-07T22:57:38Z"
 #> 
 #> 
 #> $commit$commit$committer
 #> $commit$commit$committer$name
-#> [1] "RossanaTat"
+#> [1] "R.Andrés Castañeda"
 #> 
 #> $commit$commit$committer$email
-#> [1] "150610573+RossanaTat@users.noreply.github.com"
+#> [1] "acastanedaa@worldbank.org"
 #> 
 #> $commit$commit$committer$date
-#> [1] "2026-02-23T14:16:59Z"
+#> [1] "2026-12-07T22:57:38Z"
 #> 
 #> 
 #> $commit$commit$message
-#> [1] "Updating data via R script on 2026-02-23 09:16:59.76218"
+#> [1] "Updating data via R script on 2026-12-07 22:57:38.398771"
 #> 
 #> $commit$commit$tree
 #> $commit$commit$tree$sha
-#> [1] "14e1c3d965ad8817c84ed3e297a8d9bd8d2b043a"
+#> [1] "8ff11866c12d311601650550f489d81b9605fc18"
 #> 
 #> $commit$commit$tree$url
-#> [1] "https://api.github.com/repos/PIP-Technical-Team/pip_info/git/trees/14e1c3d965ad8817c84ed3e297a8d9bd8d2b043a"
+#> [1] "https://api.github.com/repos/PIP-Technical-Team/pip_info/git/trees/8ff11866c12d311601650550f489d81b9605fc18"
 #> 
 #> 
 #> $commit$commit$url
-#> [1] "https://api.github.com/repos/PIP-Technical-Team/pip_info/git/commits/027cc6fbe6b547167e6f21af2dfaebcc620c071d"
+#> [1] "https://api.github.com/repos/PIP-Technical-Team/pip_info/git/commits/4da97de9d0e727cc53f6f12c4bb640672cbfe479"
 #> 
 #> $commit$commit$comment_count
 #> [1] 0
@@ -124,62 +124,62 @@ get_branch_info_from_gh(owner     = getOption("pipfun.ghowner"),
 #> 
 #> 
 #> $commit$url
-#> [1] "https://api.github.com/repos/PIP-Technical-Team/pip_info/commits/027cc6fbe6b547167e6f21af2dfaebcc620c071d"
+#> [1] "https://api.github.com/repos/PIP-Technical-Team/pip_info/commits/4da97de9d0e727cc53f6f12c4bb640672cbfe479"
 #> 
 #> $commit$html_url
-#> [1] "https://github.com/PIP-Technical-Team/pip_info/commit/027cc6fbe6b547167e6f21af2dfaebcc620c071d"
+#> [1] "https://github.com/PIP-Technical-Team/pip_info/commit/4da97de9d0e727cc53f6f12c4bb640672cbfe479"
 #> 
 #> $commit$comments_url
-#> [1] "https://api.github.com/repos/PIP-Technical-Team/pip_info/commits/027cc6fbe6b547167e6f21af2dfaebcc620c071d/comments"
+#> [1] "https://api.github.com/repos/PIP-Technical-Team/pip_info/commits/4da97de9d0e727cc53f6f12c4bb640672cbfe479/comments"
 #> 
 #> $commit$author
 #> $commit$author$login
-#> [1] "RossanaTat"
+#> [1] "randrescastaneda"
 #> 
 #> $commit$author$id
-#> [1] 150610573
+#> [1] 35301997
 #> 
 #> $commit$author$node_id
-#> [1] "U_kgDOCPoijQ"
+#> [1] "MDQ6VXNlcjM1MzAxOTk3"
 #> 
 #> $commit$author$avatar_url
-#> [1] "https://avatars.githubusercontent.com/u/150610573?v=4"
+#> [1] "https://avatars.githubusercontent.com/u/35301997?v=4"
 #> 
 #> $commit$author$gravatar_id
 #> [1] ""
 #> 
 #> $commit$author$url
-#> [1] "https://api.github.com/users/RossanaTat"
+#> [1] "https://api.github.com/users/randrescastaneda"
 #> 
 #> $commit$author$html_url
-#> [1] "https://github.com/RossanaTat"
+#> [1] "https://github.com/randrescastaneda"
 #> 
 #> $commit$author$followers_url
-#> [1] "https://api.github.com/users/RossanaTat/followers"
+#> [1] "https://api.github.com/users/randrescastaneda/followers"
 #> 
 #> $commit$author$following_url
-#> [1] "https://api.github.com/users/RossanaTat/following{/other_user}"
+#> [1] "https://api.github.com/users/randrescastaneda/following{/other_user}"
 #> 
 #> $commit$author$gists_url
-#> [1] "https://api.github.com/users/RossanaTat/gists{/gist_id}"
+#> [1] "https://api.github.com/users/randrescastaneda/gists{/gist_id}"
 #> 
 #> $commit$author$starred_url
-#> [1] "https://api.github.com/users/RossanaTat/starred{/owner}{/repo}"
+#> [1] "https://api.github.com/users/randrescastaneda/starred{/owner}{/repo}"
 #> 
 #> $commit$author$subscriptions_url
-#> [1] "https://api.github.com/users/RossanaTat/subscriptions"
+#> [1] "https://api.github.com/users/randrescastaneda/subscriptions"
 #> 
 #> $commit$author$organizations_url
-#> [1] "https://api.github.com/users/RossanaTat/orgs"
+#> [1] "https://api.github.com/users/randrescastaneda/orgs"
 #> 
 #> $commit$author$repos_url
-#> [1] "https://api.github.com/users/RossanaTat/repos"
+#> [1] "https://api.github.com/users/randrescastaneda/repos"
 #> 
 #> $commit$author$events_url
-#> [1] "https://api.github.com/users/RossanaTat/events{/privacy}"
+#> [1] "https://api.github.com/users/randrescastaneda/events{/privacy}"
 #> 
 #> $commit$author$received_events_url
-#> [1] "https://api.github.com/users/RossanaTat/received_events"
+#> [1] "https://api.github.com/users/randrescastaneda/received_events"
 #> 
 #> $commit$author$type
 #> [1] "User"
@@ -193,52 +193,52 @@ get_branch_info_from_gh(owner     = getOption("pipfun.ghowner"),
 #> 
 #> $commit$committer
 #> $commit$committer$login
-#> [1] "RossanaTat"
+#> [1] "randrescastaneda"
 #> 
 #> $commit$committer$id
-#> [1] 150610573
+#> [1] 35301997
 #> 
 #> $commit$committer$node_id
-#> [1] "U_kgDOCPoijQ"
+#> [1] "MDQ6VXNlcjM1MzAxOTk3"
 #> 
 #> $commit$committer$avatar_url
-#> [1] "https://avatars.githubusercontent.com/u/150610573?v=4"
+#> [1] "https://avatars.githubusercontent.com/u/35301997?v=4"
 #> 
 #> $commit$committer$gravatar_id
 #> [1] ""
 #> 
 #> $commit$committer$url
-#> [1] "https://api.github.com/users/RossanaTat"
+#> [1] "https://api.github.com/users/randrescastaneda"
 #> 
 #> $commit$committer$html_url
-#> [1] "https://github.com/RossanaTat"
+#> [1] "https://github.com/randrescastaneda"
 #> 
 #> $commit$committer$followers_url
-#> [1] "https://api.github.com/users/RossanaTat/followers"
+#> [1] "https://api.github.com/users/randrescastaneda/followers"
 #> 
 #> $commit$committer$following_url
-#> [1] "https://api.github.com/users/RossanaTat/following{/other_user}"
+#> [1] "https://api.github.com/users/randrescastaneda/following{/other_user}"
 #> 
 #> $commit$committer$gists_url
-#> [1] "https://api.github.com/users/RossanaTat/gists{/gist_id}"
+#> [1] "https://api.github.com/users/randrescastaneda/gists{/gist_id}"
 #> 
 #> $commit$committer$starred_url
-#> [1] "https://api.github.com/users/RossanaTat/starred{/owner}{/repo}"
+#> [1] "https://api.github.com/users/randrescastaneda/starred{/owner}{/repo}"
 #> 
 #> $commit$committer$subscriptions_url
-#> [1] "https://api.github.com/users/RossanaTat/subscriptions"
+#> [1] "https://api.github.com/users/randrescastaneda/subscriptions"
 #> 
 #> $commit$committer$organizations_url
-#> [1] "https://api.github.com/users/RossanaTat/orgs"
+#> [1] "https://api.github.com/users/randrescastaneda/orgs"
 #> 
 #> $commit$committer$repos_url
-#> [1] "https://api.github.com/users/RossanaTat/repos"
+#> [1] "https://api.github.com/users/randrescastaneda/repos"
 #> 
 #> $commit$committer$events_url
-#> [1] "https://api.github.com/users/RossanaTat/events{/privacy}"
+#> [1] "https://api.github.com/users/randrescastaneda/events{/privacy}"
 #> 
 #> $commit$committer$received_events_url
-#> [1] "https://api.github.com/users/RossanaTat/received_events"
+#> [1] "https://api.github.com/users/randrescastaneda/received_events"
 #> 
 #> $commit$committer$type
 #> [1] "User"
@@ -253,13 +253,13 @@ get_branch_info_from_gh(owner     = getOption("pipfun.ghowner"),
 #> $commit$parents
 #> $commit$parents[[1]]
 #> $commit$parents[[1]]$sha
-#> [1] "8ae72ed52debd4191bb6f7d381c71fc0fad8d47f"
+#> [1] "12fceeb07c61d599129c25581bd5a9ee40c61638"
 #> 
 #> $commit$parents[[1]]$url
-#> [1] "https://api.github.com/repos/PIP-Technical-Team/pip_info/commits/8ae72ed52debd4191bb6f7d381c71fc0fad8d47f"
+#> [1] "https://api.github.com/repos/PIP-Technical-Team/pip_info/commits/12fceeb07c61d599129c25581bd5a9ee40c61638"
 #> 
 #> $commit$parents[[1]]$html_url
-#> [1] "https://github.com/PIP-Technical-Team/pip_info/commit/8ae72ed52debd4191bb6f7d381c71fc0fad8d47f"
+#> [1] "https://github.com/PIP-Technical-Team/pip_info/commit/12fceeb07c61d599129c25581bd5a9ee40c61638"
 #> 
 #> 
 #> 

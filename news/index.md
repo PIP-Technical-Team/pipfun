@@ -1,5 +1,38 @@
 # Changelog
 
+## pipfun 1.0.2
+
+- Resolve `pipfun.main_dir` at package load time and repair missing or
+  root-less defaults from `PIP_ROOT_DIR` during working-release setup.
+  Keep the resolved option synchronized with the active repository paths
+  for downstream packages.
+- Initialize shared globals without a legacy vintage in
+  [`setup_working_release()`](https://pip-technical-team.github.io/pipfun/reference/setup_working_release.md).
+  Honor `create_dir = FALSE` for all vintage forms in
+  [`pip_create_globals()`](https://pip-technical-team.github.io/pipfun/reference/pip_create_globals.md)
+  while preserving explicit directory creation for the v1 pipeline.
+- Register and remove releases through GitHub metadata only. Retire the
+  internal `create_aux_dir()`, `create_pc_dir()`, `remove_aux_dir()`,
+  and `remove_pc_dir()` helpers without deleting any existing local
+  data.
+- Deprecate the unused directory and PPP arguments of release
+  management. Preserve the existing result list, including
+  `$release_info`. The retired `aux_dir` and `pc_dir` fields remain
+  present as `NULL`.
+- Require the configured password for every PROD release removal,
+  including when `confirm_remove = TRUE`, and reject removal if that
+  password is not configured.
+
+## pipfun 1.0.1
+
+- Add
+  [`log_save_checkpoint()`](https://pip-technical-team.github.io/pipfun/reference/log_save_checkpoint.md)
+  for stage-specific `piplog` persistence with checkpoint metadata.
+- Validate checkpoint names and stages, protect canonical metadata,
+  support custom metadata, and persist repeated unchanged checkpoints.
+
+## pipfun 1.0.0
+
 ## pipfun 0.3.11
 
 - Fix tests of branch management.

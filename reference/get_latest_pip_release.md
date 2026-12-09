@@ -55,5 +55,5 @@ get_latest_pip_release()
 #> Git credentials are missing or invalid in non-interactive mode.
 #>     release identity
 #>       <int>   <char>
-#> 1: 20260223     TEST
+#> 1: 20261207     TEST
 ```

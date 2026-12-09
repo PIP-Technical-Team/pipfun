@@ -76,6 +76,10 @@ get_file_from_gh(owner     = getOption("pipfun.ghowner"),
 #> 23: 20260101     TEST
 #> 24: 20260221     TEST
 #> 25: 20260223     TEST
+#> 26: 20260401     TEST
+#> 27: 20260000     TEST
+#> 28: 20241105     TEST
+#> 29: 20261207     TEST
 #>      release identity
 #>        <int>   <char>
 ```

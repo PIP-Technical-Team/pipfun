@@ -50,10 +50,10 @@ get_file_info_from_gh(owner     = getOption("pipfun.ghowner"),
 #> [1] "releases.csv"
 #> 
 #> $sha
-#> [1] "6c786066f04c39724441d833b334faf37321615f"
+#> [1] "83a4f1fe6ac41819b41e58a4a8de9aff25afeb1a"
 #> 
 #> $size
-#> [1] 367
+#> [1] 423
 #> 
 #> $url
 #> [1] "https://api.github.com/repos/PIP-Technical-Team/pip_info/contents/releases.csv?ref=releases"
@@ -62,7 +62,7 @@ get_file_info_from_gh(owner     = getOption("pipfun.ghowner"),
 #> [1] "https://github.com/PIP-Technical-Team/pip_info/blob/releases/releases.csv"
 #> 
 #> $git_url
-#> [1] "https://api.github.com/repos/PIP-Technical-Team/pip_info/git/blobs/6c786066f04c39724441d833b334faf37321615f"
+#> [1] "https://api.github.com/repos/PIP-Technical-Team/pip_info/git/blobs/83a4f1fe6ac41819b41e58a4a8de9aff25afeb1a"
 #> 
 #> $download_url
 #> [1] "https://raw.githubusercontent.com/PIP-Technical-Team/pip_info/releases/releases.csv"
@@ -71,7 +71,7 @@ get_file_info_from_gh(owner     = getOption("pipfun.ghowner"),
 #> [1] "file"
 #> 
 #> $content
-#> [1] "cmVsZWFzZSxpZGVudGl0eQoyMDI0MDMyNixQUk9ECjIwMjQxMTAxLFBST0QK\nMjAyNTAyMDMsVEVTVAoyMDI1MDUwMSxURVNUCjIwMjUwNzExLFRFU1QKMjAy\nNTA3MTcsVEVTVAoyMDI1MDcxOCxURVNUCjIwMjUwNzIxLFRFU1QKMjAyNTA3\nMjUsVEVTVAoyMDI1MDczMCxURVNUCjIwMjUwODA1LFRFU1QKMjAyNTA4MDYs\nVEVTVAoyMDI1MDgwNyxURVNUCjIwMjUwODA4LFRFU1QKMjAyNTA4MTAsVEVT\nVAoyMDI1MDgxMSxURVNUCjIwMjUxMjA1LFRFU1QKMjAyNTEyMTEsVEVTVAoy\nMDI2MDIwMyxURVNUCjIwMjYwMjA0LFRFU1QKMjAyNjAyMDYsVEVTVAoyMDI2\nMDIwMixURVNUCjIwMjYwMTAxLFRFU1QKMjAyNjAyMjEsVEVTVAoyMDI2MDIy\nMyxURVNUCg==\n"
+#> [1] "cmVsZWFzZSxpZGVudGl0eQoyMDI0MDMyNixQUk9ECjIwMjQxMTAxLFBST0QK\nMjAyNTAyMDMsVEVTVAoyMDI1MDUwMSxURVNUCjIwMjUwNzExLFRFU1QKMjAy\nNTA3MTcsVEVTVAoyMDI1MDcxOCxURVNUCjIwMjUwNzIxLFRFU1QKMjAyNTA3\nMjUsVEVTVAoyMDI1MDczMCxURVNUCjIwMjUwODA1LFRFU1QKMjAyNTA4MDYs\nVEVTVAoyMDI1MDgwNyxURVNUCjIwMjUwODA4LFRFU1QKMjAyNTA4MTAsVEVT\nVAoyMDI1MDgxMSxURVNUCjIwMjUxMjA1LFRFU1QKMjAyNTEyMTEsVEVTVAoy\nMDI2MDIwMyxURVNUCjIwMjYwMjA0LFRFU1QKMjAyNjAyMDYsVEVTVAoyMDI2\nMDIwMixURVNUCjIwMjYwMTAxLFRFU1QKMjAyNjAyMjEsVEVTVAoyMDI2MDIy\nMyxURVNUCjIwMjYwNDAxLFRFU1QKMjAyNjAwMDAsVEVTVAoyMDI0MTEwNSxU\nRVNUCjIwMjYxMjA3LFRFU1QK\n"
 #> 
 #> $encoding
 #> [1] "base64"
@@ -81,7 +81,7 @@ get_file_info_from_gh(owner     = getOption("pipfun.ghowner"),
 #> [1] "https://api.github.com/repos/PIP-Technical-Team/pip_info/contents/releases.csv?ref=releases"
 #> 
 #> $`_links`$git
-#> [1] "https://api.github.com/repos/PIP-Technical-Team/pip_info/git/blobs/6c786066f04c39724441d833b334faf37321615f"
+#> [1] "https://api.github.com/repos/PIP-Technical-Team/pip_info/git/blobs/83a4f1fe6ac41819b41e58a4a8de9aff25afeb1a"
 #> 
 #> $`_links`$html
 #> [1] "https://github.com/PIP-Technical-Team/pip_info/blob/releases/releases.csv"
