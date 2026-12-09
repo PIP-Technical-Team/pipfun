@@ -1,4 +1,4 @@
 # License
 
     YEAR: 2022
-    COPYRIGHT HOLDER: pipfun authors
+    COPYRIGHT HOLDER: World Bank
