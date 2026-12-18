@@ -142,7 +142,7 @@ log_filter("analysis", event = "error")
 #> 
 #> ── Log entries: ──
 #> 
-#> → [2026-12-09 20:50:23.946531] ERROR - `Model failed to converge`
+#> → [2026-12-18 13:06:18.60875] ERROR - `Model failed to converge`
 #> Function: `eval(expr, envir)` (from global)
 #> Trace: eval(expr, envir)
 #> 
@@ -151,11 +151,11 @@ log_filter("analysis", event = c("warning", "error"))
 #> 
 #> ── Log entries: ──
 #> 
-#> → [2026-12-09 20:50:23.945731] WARNING - `Missing values detected`
+#> → [2026-12-18 13:06:18.607913] WARNING - `Missing values detected`
 #> Function: `eval(expr, envir)` (from global)
 #> Trace: eval(expr, envir)
 #> 
-#> → [2026-12-09 20:50:23.946531] ERROR - `Model failed to converge`
+#> → [2026-12-18 13:06:18.60875] ERROR - `Model failed to converge`
 #> Function: `eval(expr, envir)` (from global)
 #> Trace: eval(expr, envir)
 #> 
@@ -164,11 +164,11 @@ log_filter("analysis", fun = "compute_mean(c(1, 2, 3, NA))")
 #> 
 #> ── Log entries: ──
 #> 
-#> → [2026-12-09 20:50:23.987128] INFO - `Starting computation`
+#> → [2026-12-18 13:06:18.649004] INFO - `Starting computation`
 #> Function: `compute_mean(c(1, 2, 3, NA))` (from )
 #> Trace: compute_mean(c(1, 2, 3, NA))
 #> 
-#> → [2026-12-09 20:50:23.987786] INFO - `Computation finished`
+#> → [2026-12-18 13:06:18.649618] INFO - `Computation finished`
 #> Function: `compute_mean(c(1, 2, 3, NA))` (from )
 #> Trace: compute_mean(c(1, 2, 3, NA))
 #> Output: 2
@@ -178,28 +178,28 @@ log_filter("analysis", after = Sys.time() - 60)
 #> 
 #> ── Log entries: ──
 #> 
-#> → [2026-12-09 20:50:23.941666] INFO - `Pipeline started`
+#> → [2026-12-18 13:06:18.603797] INFO - `Pipeline started`
 #> Function: `eval(expr, envir)` (from global)
 #> Trace: eval(expr, envir)
 #> 
-#> → [2026-12-09 20:50:23.945731] WARNING - `Missing values detected`
+#> → [2026-12-18 13:06:18.607913] WARNING - `Missing values detected`
 #> Function: `eval(expr, envir)` (from global)
 #> Trace: eval(expr, envir)
 #> 
-#> → [2026-12-09 20:50:23.946531] ERROR - `Model failed to converge`
+#> → [2026-12-18 13:06:18.60875] ERROR - `Model failed to converge`
 #> Function: `eval(expr, envir)` (from global)
 #> Trace: eval(expr, envir)
 #> 
-#> → [2026-12-09 20:50:23.987128] INFO - `Starting computation`
+#> → [2026-12-18 13:06:18.649004] INFO - `Starting computation`
 #> Function: `compute_mean(c(1, 2, 3, NA))` (from )
 #> Trace: compute_mean(c(1, 2, 3, NA))
 #> 
-#> → [2026-12-09 20:50:23.987786] INFO - `Computation finished`
+#> → [2026-12-18 13:06:18.649618] INFO - `Computation finished`
 #> Function: `compute_mean(c(1, 2, 3, NA))` (from )
 #> Trace: compute_mean(c(1, 2, 3, NA))
 #> Output: 2
 #> 
-#> → [2026-12-09 20:50:24.066054] VALIDATION - `Invalid country code`
+#> → [2026-12-18 13:06:18.727353] VALIDATION - `Invalid country code`
 #> Function: `eval(expr, envir)` (from global)
 #> Trace: eval(expr, envir)
 #> Metadata: list(field = "country", value = "XX", stage = "input_check")
@@ -263,16 +263,16 @@ tmp <- tempdir()
 stamp::st_init(tmp, alias = "demo")
 #> ✔ stamp initialized
 #>   alias: demo
-#>   root: /tmp/RtmpJAAaJB
-#>   state: /tmp/RtmpJAAaJB/.stamp
+#>   root: /tmp/RtmpizRNXD
+#>   state: /tmp/RtmpizRNXD/.stamp
 
 log_save(
   name  = "analysis",
   id    = file.path(tmp, "analysis_log"),
   alias = "demo"
 )
-#> ✔ Saved [qs2] → /tmp/RtmpJAAaJB/analysis_log.qs2
-#> @ version ea0de05ab1e2ae90
+#> ✔ Saved [qs2] → /tmp/RtmpizRNXD/analysis_log.qs2
+#> @ version e117610a11d225c1
 ```
 
 ##### Load
@@ -287,36 +287,36 @@ log_load(
   name  = "analysis",
   alias = "demo"
 )
-#> ℹ Loading /tmp/RtmpJAAaJB/analysis_log.qs2 (version = latest, alias = "demo")
-#> Warning: No primary key recorded for /tmp/RtmpJAAaJB/analysis_log.qs2.
+#> ℹ Loading /tmp/RtmpizRNXD/analysis_log.qs2 (version = latest, alias = "demo")
+#> Warning: No primary key recorded for /tmp/RtmpizRNXD/analysis_log.qs2.
 #> ℹ You can add one with `st_add_pk()`.
 #> ✔ Loaded [qs2] ←
-#> /tmp/RtmpJAAaJB/analysis_log.qs2
+#> /tmp/RtmpizRNXD/analysis_log.qs2
 #> 
 #> ── Log entries: ──
 #> 
-#> → [2026-12-09 20:50:23.941666] INFO - `Pipeline started`
+#> → [2026-12-18 13:06:18.603797] INFO - `Pipeline started`
 #> Function: `eval(expr, envir)` (from global)
 #> Trace: eval(expr, envir)
 #> 
-#> → [2026-12-09 20:50:23.945731] WARNING - `Missing values detected`
+#> → [2026-12-18 13:06:18.607913] WARNING - `Missing values detected`
 #> Function: `eval(expr, envir)` (from global)
 #> Trace: eval(expr, envir)
 #> 
-#> → [2026-12-09 20:50:23.946531] ERROR - `Model failed to converge`
+#> → [2026-12-18 13:06:18.60875] ERROR - `Model failed to converge`
 #> Function: `eval(expr, envir)` (from global)
 #> Trace: eval(expr, envir)
 #> 
-#> → [2026-12-09 20:50:23.987128] INFO - `Starting computation`
+#> → [2026-12-18 13:06:18.649004] INFO - `Starting computation`
 #> Function: `compute_mean(c(1, 2, 3, NA))` (from )
 #> Trace: compute_mean(c(1, 2, 3, NA))
 #> 
-#> → [2026-12-09 20:50:23.987786] INFO - `Computation finished`
+#> → [2026-12-18 13:06:18.649618] INFO - `Computation finished`
 #> Function: `compute_mean(c(1, 2, 3, NA))` (from )
 #> Trace: compute_mean(c(1, 2, 3, NA))
 #> Output: 2
 #> 
-#> → [2026-12-09 20:50:24.066054] VALIDATION - `Invalid country code`
+#> → [2026-12-18 13:06:18.727353] VALIDATION - `Invalid country code`
 #> Function: `eval(expr, envir)` (from global)
 #> Trace: eval(expr, envir)
 #> Metadata: list(field = "country", value = "XX", stage = "input_check")
@@ -334,10 +334,10 @@ log_load(
 )
 #>          version_id      artifact_id     content_hash code_hash size_bytes
 #>              <char>           <char>           <char>    <char>      <num>
-#> 1: ea0de05ab1e2ae90 85cdc9d9465d1509 94acb2a021ba5c05      <NA>        824
+#> 1: e117610a11d225c1 85cdc9d9465d1509 9fc076c7113f916f      <NA>        825
 #>                     created_at sidecar_format vintage
 #>                         <char>         <char>   <num>
-#> 1: 2026-12-09T20:50:24.548288Z           json       0
+#> 1: 2026-12-18T13:06:19.202199Z           json       0
 ```
 
 ### 7. Recommended Usage Patterns

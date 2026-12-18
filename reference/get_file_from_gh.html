@@ -91,39 +91,11 @@
 <span class="r-in"><span>                 file_path <span class="op">=</span> <span class="st">"releases.csv"</span>,</span></span>
 <span class="r-in"><span>                 branch    <span class="op">=</span> <span class="st">"releases"</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Git credentials are missing or invalid in non-interactive mode.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      release identity</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        &lt;int&gt;   &lt;char&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1: 20240326     PROD</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2: 20241101     PROD</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  3: 20250203     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4: 20250501     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  5: 20250711     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  6: 20250717     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  7: 20250718     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  8: 20250721     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  9: 20250725     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10: 20250730     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11: 20250805     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12: 20250806     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13: 20250807     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14: 20250808     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15: 20250810     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16: 20250811     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17: 20251205     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18: 20251211     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19: 20260203     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20: 20260204     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21: 20260206     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 22: 20260202     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 23: 20260101     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24: 20260221     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 25: 20260223     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 26: 20260401     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 27: 20260000     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 28: 20241105     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 29: 20261207     TEST</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      release identity</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        &lt;int&gt;   &lt;char&gt;</span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in gh::gh("GET /repos/{owner}/{repo}/contents/{file_path}", owner = owner,     repo = repo, file_path = file_path, .params = list(ref = branch),     .token = creds$password):</span> GitHub API error (403): API rate limit exceeded for 3.42.157.110. (But</span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> here's the good news: Authenticated requests get a higher rate limit. Check out</span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> the documentation for more details.)</span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Read more at</span>
+<span class="r-err co"><span class="r-pr">#&gt;</span>   <span style="color: #0000BB; font-style: italic;">&lt;https://docs.github.com/rest/overview/resources-in-the-rest-api#rate-limiting&gt;</span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
